@@ -1,0 +1,23 @@
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Office temp / lock files
+~$*
+*.tmp
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Environment / secrets
+.env
+.env.*
