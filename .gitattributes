@@ -1,0 +1,15 @@
+# Normalize line endings: store LF in the repo, check out native endings
+* text=auto
+
+*.md text
+*.txt text
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
