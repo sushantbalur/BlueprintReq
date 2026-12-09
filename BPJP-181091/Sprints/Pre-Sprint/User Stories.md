@@ -1,10 +1,10 @@
 # Pre-Sprint user stories: BPJP-181091 Car Service Center Management
 
-- **Source review:** Revision1 ([analysis](../../Revisions/Revision1/analysis.md), [change log](../../Revisions/Revision1/change-log.md), [traceability](../../Revisions/Revision1/traceability.md))
-- **Review date:** 2026-12-09 (the blueprint was approved for import)
-- **Requirements:** branch `main` @ `429aad1a08243f3d443601e7a02195bd6154b203`
+- Source review: Revision1 ([analysis](../../Revisions/Revision1/analysis.md), [change log](../../Revisions/Revision1/change-log.md), [traceability](../../Revisions/Revision1/traceability.md))
+- Review date: 2026-12-09 (approved for import)
+- Requirements: `main` @ `429aad1a08243f3d443601e7a02195bd6154b203`
 
-These stories cover every finding the Blueprint review left open: fixes the Blueprint UI can't make, and decisions that still need build work or business confirmation. They are planned for App Studio after the import.
+These stories cover every finding the Blueprint review left open. They are planned for the App Studio build after the import.
 
 | Story ID | Title | Priority | Area | Source findings |
 |---|---|---|---|---|
