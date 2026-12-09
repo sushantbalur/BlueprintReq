@@ -1,8 +1,9 @@
-﻿{
+{
   "blueprintId": "BPJP-181091",
   "blueprintName": "Car Service Center Management",
   "blueprintUrl": "https://www.pega.com/blueprint/BPJP-181091/summary",
   "revision": "Revision1",
+  "reviewBranch": "blueprint-review/BPJP-181091-Revision1-20261209-142853",
   "approved": true,
   "approvedAt": "2026-12-09T08:58:53Z",
   "requirementsBranch": "main",

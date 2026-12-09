@@ -1,9 +1,10 @@
-﻿# Blueprint review: BPJP-181091 Car Service Center Management (Revision1)
+# Blueprint review: BPJP-181091 Car Service Center Management (Revision1)
 
 **Status: ✅ Approved for import.**
 
 - Requirements: `BPJP-181091/Req-Docs` on `main` @ `429aad1`
 - Blueprint: https://www.pega.com/blueprint/BPJP-181091/summary
+- Review branch: `blueprint-review/BPJP-181091-Revision1-20261209-142853`
 - Reviewed: 2026-12-09
 
 ## Outcome
