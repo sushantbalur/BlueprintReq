@@ -27,7 +27,7 @@ No Critical findings are open.
 - **F-12:** Manufacturer is now a typed reference.
 - **F-14:** typed references on the Repair Charge, Service Charge and Vehicle Inspection subfields.
 
-All 25 changes, one of them a mistaken save that was reverted, are listed in `change-log.md`.
+All 25 changes, one of them a mistaken save that was reverted, are listed in `change-log.md`. Each App Studio item below is also a user story in `Sprints/Pre-Sprint/User Stories.md`.
 
 ## App Studio work after import
 - **F-03 / F-09:** case-level SLAs, the 4-hour reminder, and Supervisor notification by persona.
@@ -38,6 +38,11 @@ All 25 changes, one of them a mistaken save that was reverted, are listed in `ch
 - **Check:** the Car Service invoice and charges views. The Service charges field was briefly the wrong type during review, then reverted; see change-log rows 23–24.
 
 ## Files
-`analysis.md` · `traceability.md` · `change-log.md` · `blueprint-snapshot.json` · `review-status.json` · `screenshots/`
+`analysis.md` · `traceability.md` · `change-log.md` · `review-status.json` · `summary.md` (this file)
+
+Open findings as user stories: [`Sprints/Pre-Sprint/User Stories.md`](../../Sprints/Pre-Sprint/User%20Stories.md), 6 stories (US-1 to US-6) covering F-01 (build part), F-03, F-05, F-09, F-10 (build part), F-13 and the Service charges view check.
+
+Transient working files (blueprint snapshot, raw page text, screenshots) were removed after the review and are not committed.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
