@@ -1,0 +1,28 @@
+﻿{
+    "blueprintId":  "BPJP-181091",
+    "blueprintUrl":  "https://www.pega.com/blueprint/BPJP-181091/summary",
+    "approved":  true,
+    "approvedAt":  "2026-12-09T08:58:53Z",
+    "requirementsBranch":  "main",
+    "requirementsSha":  "429aad1a08243f3d443601e7a02195bd6154b203",
+    "openFindings":  [
+                         {
+                             "id":  "F-03",
+                             "severity":  "High",
+                             "status":  "Partly fixed",
+                             "note":  "Step SLAs set in Blueprint; case-level SLAs, 4-hour reminder, Supervisor persona alerts in App Studio"
+                         },
+                         {
+                             "id":  "F-05",
+                             "severity":  "High",
+                             "status":  "Deferred to App Studio",
+                             "note":  "Make Vehicle (VIN) and Customer required on Car Service Create view"
+                         },
+                         {
+                             "id":  "F-09",
+                             "severity":  "Medium",
+                             "status":  "Partly fixed",
+                             "note":  "Remaining notification/escalation work in App Studio"
+                         }
+                     ]
+}
