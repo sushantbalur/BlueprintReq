@@ -1,90 +1,57 @@
 ﻿# Traceability – BPJP-181091 Car Service Center Management
 
-- Requirements: `BRD – Car Service Center Management (BPJP-181091).md`
-- Requirements branch: `main` @ `429aad1a08243f3d443601e7a02195bd6154b203`
-- Blueprint captured: 2026-12-08 (Summary and Data & Integrations pages)
+- Revision: Revision1
+- Requirement documents: BRD – Car Service Center Management (BPJP-181091).md
+- Requirements: `main` @ `429aad1a08243f3d443601e7a02195bd6154b203`
+- Blueprint captured: 2026-12-08 (Summary, Workflow details and Data & Integrations pages)
 
-Status key: **Covered** · **Partial** · **Missing** · **Conflicting**
-
-## Business objectives
-| ID | Requirement | Blueprint element | Status |
-|---|---|---|---|
-| BO-1 | No re-keying of manufacturer data | Fetch Manufacturer Data; Vehicle and Customer external objects; integration resources Vehicle and Customer | Partial: the step is not bound to a resource (G-3); the Service History fetch has no resource |
-| BO-2 | No invoice while a repair is open | Wait For Repairs; Confirm Complete Repairs (rule) | Covered |
-| BO-3 | Real-time visibility of overdue vehicles | Detect Service Risk; Escalate Overdue Work; Overdue monitoring indicator | Partial: no SLA rules (G-4); overdue report added |
-| BO-4 | Full service history returned to the manufacturer | Post Service Record to Manufacturer; Service Record resource | Covered: Confirm Manufacturer Sync decision routes a failure to Service Exceptions |
-
-## Case model
-| ID | Blueprint element | Status |
-|---|---|---|
-| CM-1 | Create Repair Order step; Repair Order child | Covered |
-| CM-2 | Repair Order has Vehicle and Customer fields; Receive Repair Details | Covered |
-| CM-3 | Billing details (Repair Charge); Send Billing Details; Collect Repair Charges | Covered: Repair Charge is embedded data with 22 fields, including Net repair charge and Billing transmission status |
-| CM-4 | Wait For Repairs | Covered |
-| CM-5 | Car Service creation fields | Partial: no field is mandatory (G-10) |
-
-## Car Service steps CS-01 … CS-31
-All 31 steps are in the Blueprint with the stage and order the BRD gives. Exceptions:
-| ID | Status | Note |
-|---|---|---|
-| CS-02 | Partial | Resource link exists only in the description (G-3) |
-| CS-17 … CS-23 | Covered | Fixed (F-02): the road test now runs in the new Quality Verification stage, before Billing Fulfillment |
-| CS-26 | Partial | Sync failure path added (F-01: Confirm Manufacturer Sync step and rule); resource still not bound (G-3) |
-| CS-01 … CS-31, RO-01 … RO-27 (actors) | Covered | Every human step is routed to the BRD actor persona (F-06 fixed; change-log rows 9–16) |
-
-## Repair Order steps RO-01 … RO-27
-All 27 steps are present, including the two processes under Repair Execution and both alternate stages. RO-03 (Set Repair SLA) is Partial: there is no SLA configuration (G-4).
-
-## Business rules BR-01 … BR-11
-All 11 are present as named business rules on the right case type. Covered.
-
-## Service levels (SL-1, SL-2) and notifications
-| ID | Status | Note |
-|---|---|---|
-| SL-1 | Partial | Step SLAs set on Perform Repair Work (1d/2d) and on Conduct Road Test and Arrange Pickup Delivery (4h/8h). Case-level SLAs and the 4-hour reminder are still not configured (G-4) |
-| SL-2 | Missing | No action at deadline (G-5); child deadline vs parent (G-6) |
-| Notifications (10) | Covered | Each has a Send notification step |
-
-## Integration, channels, identity
-| ID | Status |
-|---|---|
-| INT-1 | Covered: Vehicle and Customer are external, the rest are local |
-| INT-2 | Partial: sync status field exists; no failure path (G-2) |
-| INT-3 | Covered: Manufacturer object fields |
-| Channels (DX API, Desktop) | Covered |
-| OIDC | Covered |
-
-## Data requirements
-| Item | Status |
-|---|---|
-| Car Service fields (27 + standard) | Covered |
-| Repair Order fields (25 + standard) | Covered |
-| 8 data objects | Covered |
-| Customer Complaint, Vehicle Inspection, Service History, Service Charge, Repair Charge, Road Test Result | Covered: embedded data with 16, 17, 13, 10, 22 and 11 fields (checked in the Edit Field dialogs; G-7 does not apply) |
-| Customer retail fields | Resolved: removed (F-11) |
-
-## Reporting RP-1 … RP-6
-The reports in the BRD are described from the Blueprint workflow details. RP-1 to RP-6 are Covered. The overdue report for BO-3 was Missing (G-8). Fixed: "Overdue Vehicles by SLA Status" was added.
+## Requirements
+| Group | ID | Requirement | Blueprint element | Status | Note |
+|---|---|---|---|---|---|
+| Business objectives | BO-1 | No re-keying of manufacturer data | Fetch Manufacturer Data; Vehicle and Customer external objects; resources Vehicle, Customer, Service History | Partial | Service History resource added (F-10); steps not yet bound to the resources (G-3, US-3). |
+| Business objectives | BO-2 | No invoice while a repair is open | Wait For Repairs; Confirm Complete Repairs rule | Covered | – |
+| Business objectives | BO-3 | Real-time visibility of overdue vehicles | Detect Service Risk; Escalate Overdue Work; Overdue monitoring indicator; "Overdue Vehicles by SLA Status" report | Partial | Report added (F-08); case-level SLAs still to build (F-03, US-2). |
+| Business objectives | BO-4 | Full service history returned to the manufacturer | Post Service Record to Manufacturer; Confirm Manufacturer Sync; Service Record resource | Covered | Failure path added (F-01); retry is build work (US-4). |
+| Case model | CM-1 | Repair Order created per damaged part | Create Repair Order step; Repair Order child case | Covered | Damaged parts are typed Repair Part references (F-14). |
+| Case model | CM-2 | Repair Order carries Vehicle and Customer | Repair Order fields Vehicle and Customer; Receive Repair Details | Covered | – |
+| Case model | CM-3 | Billing details rolled up to the parent | Repair Charge (embedded, 22 fields); Send Billing Details; Collect Repair Charges | Covered | – |
+| Case model | CM-4 | Parent waits for all repairs | Wait For Repairs | Covered | – |
+| Case model | CM-5 | Vehicle and Customer captured at creation | Car Service creation fields | Partial | No field is mandatory (G-10); deferred to App Studio (F-05, US-1). |
+| Car Service steps | CS-01 | Capture Customer Complaints | Capture Customer Complaints, routed to Current User | Covered | – |
+| Car Service steps | CS-02 | Fetch Manufacturer Data | Fetch Manufacturer Data | Partial | Resource link only in the description (G-3, US-3). |
+| Car Service steps | CS-03 … CS-25 | Car Service steps 3 to 25 | Matching steps, stages and order | Covered | CS-17 … CS-23 fixed by F-02 (Quality Verification stage); actors fixed by F-06. |
+| Car Service steps | CS-26 | Post Service Record to Manufacturer | Post Service Record to Manufacturer; Confirm Manufacturer Sync | Partial | Failure path added (F-01); resource not yet bound (G-3, US-3, US-4). |
+| Car Service steps | CS-27 … CS-31 | Car Service steps 27 to 31 | Matching steps in Service Exceptions | Covered | Actors fixed by F-06. |
+| Repair Order steps | RO-01 … RO-02 | Repair Order steps 1 to 2 | Matching steps | Covered | RO-01 actor fixed by F-06. |
+| Repair Order steps | RO-03 | Set Repair SLA | Perform Repair Work step SLA | Partial | Step SLA only; case-level SLA to build (F-03, US-2). |
+| Repair Order steps | RO-04 … RO-27 | Repair Order steps 4 to 27 | Matching steps, both processes under Repair Execution, both alternate stages | Covered | RO-21 and RO-26 actors fixed by F-06. |
+| Business rules | BR-01 … BR-11 | Business rules 1 to 11 | Named business rules on the right case type | Covered | – |
+| Service levels | SL-1 | Goals, deadlines and 4-hour reminders | Step SLAs on Perform Repair Work, Conduct Road Test, Arrange Pickup Delivery | Partial | Case-level SLAs and the 4-hour reminder not configured (G-4, F-03, US-2). |
+| Service levels | SL-2 | Escalation at the deadline | Deadline actions on three steps | Partial | No persona notification; child deadline overlaps the parent (G-5, G-6, F-09, US-2). |
+| Notifications | Notifications (10) | Ten customer and staff notifications | A Send notification step for each | Covered | – |
+| Integration | INT-1 | Vehicle and Customer from the manufacturer | Vehicle and Customer external; other objects local | Covered | – |
+| Integration | INT-2 | Manufacturer sync status and failure handling | Manufacturer synchronization status field; Confirm Manufacturer Sync | Partial | Retry and Change Stage are build work (F-01, US-4). |
+| Integration | INT-3 | Manufacturer reference data | Manufacturer data object; Car Service › Manufacturer reference | Covered | Typed reference since F-12. |
+| Integration | Channels | DX API and Desktop | Channels | Covered | – |
+| Integration | OIDC | Single sign-on | Identity settings | Covered | – |
+| Data | Car Service fields | 27 fields plus standard | Car Service case data model | Covered | – |
+| Data | Repair Order fields | 25 fields plus standard | Repair Order case data model | Covered | – |
+| Data | Data objects (8) | Eight data objects | Data & Integrations › Application Data | Covered | – |
+| Data | Embedded types (6) | Customer Complaint, Vehicle Inspection, Service History, Service Charge, Repair Charge, Road Test Result | Embedded data with 16, 17, 13, 10, 22 and 11 fields | Covered | G-7 does not apply (F-04 withdrawn). |
+| Data | Customer fields | Customer holds service-centre data only | Customer data object (19 fields) | Covered | Retail fields removed (F-11, was G-9). |
+| Reporting | RP-1 … RP-6 | Reports 1 to 6 | Reports in the Blueprint workflow details | Covered | – |
 
 ## Blueprint elements with no requirement
 | Element | Note |
 |---|---|
-| Application Control Agent persona | Blueprint default; not in the problem statement |
-| Summarize Findings (AI agent step, RO-08) | Listed in the BRD but no business requirement asks for it |
-| Retail fields on Customer (Average Order Value, Cart Abandonment Rate, Preferred Product Brands) | Removed (F-11) |
-| Car Service field "Manufacturer" typed as Text while a Manufacturer data object exists | Duplicate or ambiguous |
+| Application Control Agent persona | Blueprint default; kept, to be confirmed with the business (F-13, US-5). |
+| Summarize Findings (AI agent step, RO-08) | Listed in the BRD, but no business requirement asks for it (F-13, US-5). |
 
 ## Coverage summary
-| Status | Count (requirement groups) |
+| Status | Count |
 |---|---|
-| Covered | 64 (CS 26, RO 26, BR 11, CM 1 … rolled up) |
-| Partial | 12 |
-| Missing | 4 |
-| Conflicting | 1 (G-9) |
-
-
-
-
-
-_Round 3 (2026-12-08):_ BO-1 service history is now backed by an inbound **Service History** resource on Manufacturer Vehicle Service System (F-10). Manufacturer is a typed reference (F-12). Damaged parts and service tasks on the embedded types are typed references to Repair Part and Service Task (F-14).
-
+| Covered | 88 |
+| Partial | 9 |
+| Missing | 0 |
+| Conflicting | 0 |
+| Total | 97 |
