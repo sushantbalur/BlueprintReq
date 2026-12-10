@@ -4,10 +4,13 @@
   "blueprintUrl": "https://www.pega.com/blueprint/BPJP-181091/summary",
   "revision": "Revision1",
   "reviewBranch": "blueprint-review/BPJP-181091-Revision1-20261209-142853",
+  "status": "Approved",
   "approved": true,
   "approvedAt": "2026-12-09T08:58:53Z",
   "requirementsBranch": "main",
   "requirementsSha": "429aad1a08243f3d443601e7a02195bd6154b203",
+  "files": null,
+  "blueprintSha256": null,
   "openFindings": [
     {
       "id": "F-03",
@@ -30,5 +33,6 @@
       "note": "Persona-based deadline escalation and the parent/child deadline overlap in App Studio",
       "story": "US-2"
     }
-  ]
+  ],
+  "imports": []
 }

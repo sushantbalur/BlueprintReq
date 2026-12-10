@@ -5,6 +5,7 @@
 - Requirements: `BPJP-181091/Req-Docs` on `main` @ `429aad1`
 - Blueprint: https://www.pega.com/blueprint/BPJP-181091/summary
 - Review branch: `blueprint-review/BPJP-181091-Revision1-20261209-142853`
+- Blueprint files: –
 - Reviewed: 2026-12-09
 
 ## Outcome
