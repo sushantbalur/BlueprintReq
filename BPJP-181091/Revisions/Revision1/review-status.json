@@ -9,8 +9,11 @@
   "approvedAt": "2026-12-09T08:58:53Z",
   "requirementsBranch": "main",
   "requirementsSha": "429aad1a08243f3d443601e7a02195bd6154b203",
-  "files": null,
-  "blueprintSha256": null,
+  "files": {
+    "pdf": "BPJP-181091-Revision1.pdf",
+    "blueprint": "BPJP-181091-Revision1.blueprint"
+  },
+  "blueprintSha256": "3FF7B491FB35AF3F0536D4A9F406EC47D53B70C0AE341142C6124EFB6BD5C6B0",
   "openFindings": [
     {
       "id": "F-03",
