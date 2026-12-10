@@ -14,6 +14,8 @@ These stories cover every finding the Blueprint review left open. They are plann
 | US-4 | Retry a failed manufacturer sync and send the case to Service Exceptions | Must | Case type | F-01 (build part) |
 | US-5 | Confirm the Application Control Agent persona and the Summarize Findings AI step | Won't (this release) | Scope | F-13 |
 | US-6 | Check the Car Service charge and invoice views after the type change | Could | Views | Review incident (change log rows 23–24) |
+| US-7 | Re-parent Customer to Data-Party-Person through a shared person class, and add the extra fields | Should | Data model | Import design decision (2026-12-10) |
+| US-8 | Re-parent Contact to the shared person class, and add the extra fields | Should | Data model | Import design decision (2026-12-10) |
 
 ---
 
@@ -135,3 +137,90 @@ These stories cover every finding the Blueprint review left open. They are plann
 2. **Given** a case with several service charges, **when** the invoice is calculated, **then** Consolidated invoice amount includes every service charge and every resolved repair charge.
 
 **Notes:** During the review, `Service charges` was briefly saved as a single Service Task reference and then reverted. The Blueprint AI may have regenerated views in that window.
+
+---
+
+### US-7: Re-parent Customer to Data-Party-Person through a shared person class, and add the extra fields
+**User story:** As an application architect, I want Customer to inherit from the platform's `Data-Party-Person`, so that name, contact and address fields use the standard `py*` fields and Customer and Contact share one person model.
+
+**Priority:** Should.
+
+**Source:** Import design decision on 2026-12-10. All objects are built from the Blueprint, and Customer and Contact are re-parented afterwards. Not building them would break the references in 8 other objects and lose the generated Customer REST resource and data page. Requirements INT-1, CS-02, BO-1, G-9/F-11.
+
+**Pega context:**
+- Generated class: `<Org>-<App>-Data-Customer` (Customer data object, external source: Manufacturer Vehicle Service System, 19 fields after F-11).
+- New intermediate class: `<Org>-<App>-Data-Person`, with directed parent `Data-Party-Person` and pattern parent `<Org>-<App>-Data`. Abstract, no data records of its own.
+- Customer's directed parent changes from `Data-` to `<Org>-<App>-Data-Person`.
+- Field definitions live on `Data-Party` (Pega-ProCom). `Data-Party-Person` and `Data-Party-Org` add none in this environment.
+- References to keep: Car Service.Customer, Repair Order.Customer, Vehicle.Owner, Invoice.Customer, Payment.Customer, Repair Part.Customer, Manufacturer.Customer, Contact.Related Customer Accounts.
+
+**Field mapping (Customer → inherited or new):**
+
+| Blueprint field | Action | Target |
+|---|---|---|
+| Customer name | Map to inherited | `pyFullName`, also `pyFirstName` and `pyLastName` |
+| Email Address | Map to inherited | `pyEmail1` |
+| Phone Number | Map to inherited | `pyPhoneNumber`, plus `pyMobilePhone` if the API returns it |
+| Address | Map to inherited | `pyHomeStreet`, `pyHomeCity`, `pyHomeState`, `pyHomePostalCode`, `pyHomeCountry` |
+| Communication preferences | Map to inherited | `pyCorrPreferences` |
+| Tax Identification Number | Map to inherited | `pyTIN` |
+| Nationality | Move to shared class | `<Org>-<App>-Data-Person.Nationality` (Text) |
+| Primary language | Move to shared class | `.PrimaryLanguage` (Text) |
+| Geographic region | Move to shared class | `.GeographicRegion` (Text) |
+| Last interaction date | Move to shared class | `.LastInteractionDate` (Date) |
+| Related Agreements | Move to shared class | `.RelatedAgreements` (Text) |
+| Customer ID | Keep on Customer (key) | `.CustomerID` (Text, key; the manufacturer's owner ID) |
+| Account type | Keep on Customer | `.AccountType` (Text) |
+| Relationship type | Keep on Customer | `.RelationshipType` (Text) |
+| Credit Profile | Keep on Customer | `.CreditProfile` (Text) |
+| Customer Since Date | Keep on Customer | `.CustomerSinceDate` (Date) |
+| Loyalty Program Status | Keep on Customer | `.LoyaltyProgramStatus` (Text). Confirm the manufacturer API returns it (as for F-11). |
+| Primary Contact | Keep on Customer | `.PrimaryContact` (Contact, single reference) |
+| Related Contacts | Keep on Customer | `.RelatedContacts` (Contact, list reference) |
+
+**Acceptance criteria:**
+1. **Given** the imported application, **when** the class hierarchy is opened, **then** `<Org>-<App>-Data-Customer` has directed parent `<Org>-<App>-Data-Person`, and that class has directed parent `Data-Party-Person`.
+2. **Given** the mapping table, **when** the Customer data model is opened, **then** the six mapped fields have no duplicate property: the generated property is deleted or replaced by the inherited `py*` property. The shared fields exist once, on `<Org>-<App>-Data-Person`.
+3. **Given** the Customer REST response mapping (US-3), **when** Fetch Manufacturer Data runs for a VIN, **then** the owner's name, email, phone, address and tax ID land in the inherited `py*` fields, and every other field lands in its new property.
+4. **Given** every view, data page, report and reference that used a replaced property, **when** the application is checked with the Guardrails and Find-References tools, **then** none points to a deleted property, and the Car Service and Repair Order views still show the customer.
+5. **Given** existing references to Customer (the eight listed above), **when** the re-parent is done, **then** each still resolves to Customer, with no type change.
+
+**Notes:**
+- Re-parent before any case data exists, so no stored Customer records need migration.
+- `Data-Party` is the classic work-party model and its sections are UI-kit. In Constellation, build the Customer views from the inherited properties; don't reuse the `Data-Party` sections.
+- Manufacturer stays a plain data object from the Blueprint and is not re-parented to `Data-Party-Org`. Twenty-six of its 29 fields are integration and sync settings, so inheritance would add only company name and address.
+
+---
+
+### US-8: Re-parent Contact to the shared person class, and add the extra fields
+**User story:** As an application architect, I want Contact to share the person model with Customer, so that the person who collects or authorises a vehicle is stored the same way as the owner.
+
+**Priority:** Should. This story depends on US-7, which creates the shared class.
+
+**Source:** Import design decision on 2026-12-10, as for US-7.
+
+**Pega context:**
+- Generated class: `<Org>-<App>-Data-Contact` (local Pega data object, 12 fields).
+- Its directed parent changes from `Data-` to `<Org>-<App>-Data-Person`.
+- References to keep: Car Service.Contact, Customer.Primary Contact, Customer.Related Contacts, Manufacturer.Contact.
+
+**Field mapping (Contact → inherited or new):**
+
+| Blueprint field | Action | Target |
+|---|---|---|
+| Full Name | Map to inherited | `pyFullName`, also `pyFirstName` and `pyLastName` |
+| Email Address | Map to inherited | `pyEmail1` |
+| Phone Number | Map to inherited | `pyPhoneNumber` |
+| Communication Preferences | Map to inherited | `pyCorrPreferences` |
+| Nationality, Primary language, Geographic Region, Last interaction date, Related Agreements | Use the shared class | Fields from US-7 on `<Org>-<App>-Data-Person`. Delete Contact's copies. |
+| Contact ID | Keep on Contact (key) | `.ContactID` (Text, key) |
+| Favorability Rating | Keep on Contact | `.FavorabilityRating` (Decimal) |
+| Related Customer Accounts | Keep on Contact | `.RelatedCustomerAccounts` (Customer, list reference) |
+
+**Acceptance criteria:**
+1. **Given** the imported application, **when** the class hierarchy is opened, **then** `<Org>-<App>-Data-Contact` has directed parent `<Org>-<App>-Data-Person`.
+2. **Given** the mapping table, **when** the Contact data model is opened, **then** Contact defines only `ContactID`, `FavorabilityRating` and `RelatedCustomerAccounts`; all other fields are inherited.
+3. **Given** the Car Service Create view (CM-5 lists Contact as a creation field), **when** a Service Representative adds a contact, **then** name, email and phone save to the inherited fields and show again on the case.
+4. **Given** every view, data page and reference that used a replaced property, **when** the application is checked with the Guardrails and Find-References tools, **then** none points to a deleted property.
+
+**Notes:** Contact is local to Pega, not from the manufacturer API, so no connector mapping changes.

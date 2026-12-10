@@ -1,45 +1,55 @@
 {
-  "blueprintId": "BPJP-181091",
-  "blueprintName": "Car Service Center Management",
-  "blueprintUrl": "https://www.pega.com/blueprint/BPJP-181091/summary",
-  "revision": "Revision1",
-  "reviewBranch": "blueprint-review/BPJP-181091-Revision1-20261209-142853",
-  "status": "Approved",
-  "reviewedBy": {
-    "name": "Sushant Balur",
-    "githubLogin": "sushantbalur"
-  },
-  "approved": true,
-  "approvedAt": "2026-12-09T08:58:53Z",
-  "requirementsBranch": "main",
-  "requirementsSha": "429aad1a08243f3d443601e7a02195bd6154b203",
-  "files": {
-    "pdf": "BPJP-181091-Revision1.pdf",
-    "blueprint": "BPJP-181091-Revision1.blueprint"
-  },
-  "blueprintSha256": "3FF7B491FB35AF3F0536D4A9F406EC47D53B70C0AE341142C6124EFB6BD5C6B0",
-  "openFindings": [
-    {
-      "id": "F-03",
-      "severity": "High",
-      "status": "Partly fixed",
-      "note": "Step SLAs set in Blueprint; case-level SLAs, 4-hour reminder and Supervisor persona alerts in App Studio",
-      "story": "US-2"
-    },
-    {
-      "id": "F-05",
-      "severity": "High",
-      "status": "Deferred to App Studio",
-      "note": "Make Vehicle (VIN) and Customer required on the Car Service Create view",
-      "story": "US-1"
-    },
-    {
-      "id": "F-09",
-      "severity": "Medium",
-      "status": "Partly fixed",
-      "note": "Persona-based deadline escalation and the parent/child deadline overlap in App Studio",
-      "story": "US-2"
-    }
-  ],
-  "imports": []
+    "blueprintId":  "BPJP-181091",
+    "blueprintName":  "Car Service Center Management",
+    "blueprintUrl":  "https://www.pega.com/blueprint/BPJP-181091/summary",
+    "revision":  "Revision1",
+    "reviewBranch":  "blueprint-review/BPJP-181091-Revision1-20261209-142853",
+    "status":  "Imported",
+    "reviewedBy":  {
+                       "name":  "Sushant Balur",
+                       "githubLogin":  "sushantbalur"
+                   },
+    "approved":  true,
+    "approvedAt":  "2026-12-09T08:58:53Z",
+    "requirementsBranch":  "main",
+    "requirementsSha":  "429aad1a08243f3d443601e7a02195bd6154b203",
+    "files":  {
+                  "pdf":  "BPJP-181091-Revision1.pdf",
+                  "blueprint":  "BPJP-181091-Revision1.blueprint"
+              },
+    "blueprintSha256":  "3FF7B491FB35AF3F0536D4A9F406EC47D53B70C0AE341142C6124EFB6BD5C6B0",
+    "openFindings":  [
+                         {
+                             "id":  "F-03",
+                             "severity":  "High",
+                             "status":  "Partly fixed",
+                             "note":  "Step SLAs set in Blueprint; case-level SLAs, 4-hour reminder and Supervisor persona alerts in App Studio",
+                             "story":  "US-2"
+                         },
+                         {
+                             "id":  "F-05",
+                             "severity":  "High",
+                             "status":  "Deferred to App Studio",
+                             "note":  "Make Vehicle (VIN) and Customer required on the Car Service Create view",
+                             "story":  "US-1"
+                         },
+                         {
+                             "id":  "F-09",
+                             "severity":  "Medium",
+                             "status":  "Partly fixed",
+                             "note":  "Persona-based deadline escalation and the parent/child deadline overlap in App Studio",
+                             "story":  "US-2"
+                         }
+                     ],
+    "imports":  [
+                    {
+                        "run":  2,
+                        "importedAt":  "2026-12-10T18:44:09+05:30",
+                        "application":  "SC Orch",
+                        "applicationId":  "SCOrch",
+                        "mode":  "New application",
+                        "environment":  "https://omnicom.pegademo.com/prweb",
+                        "resultFile":  "import-result2.md"
+                    }
+                ]
 }
