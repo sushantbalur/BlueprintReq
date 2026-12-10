@@ -5,6 +5,10 @@
   "revision": "Revision1",
   "reviewBranch": "blueprint-review/BPJP-181091-Revision1-20261209-142853",
   "status": "Approved",
+  "reviewedBy": {
+    "name": "Sushant Balur",
+    "githubLogin": "sushantbalur"
+  },
   "approved": true,
   "approvedAt": "2026-12-09T08:58:53Z",
   "requirementsBranch": "main",
