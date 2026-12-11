@@ -21,3 +21,8 @@ $RECYCLE.BIN/
 # Environment / secrets
 .env
 .env.*
+
+# Skill working folders (temporary, cleaned up by the skills)
+.playwright-tmp/
+.work/
+.playwright-mcp/
