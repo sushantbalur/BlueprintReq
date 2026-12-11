@@ -24,7 +24,8 @@ Service-Center-Orch/
     │       └── import-result<N>.md        # one per import run
     └── Sprints/
         ├── Pre-Sprint/
-        │   └── User Stories.md
+        │   ├── User Stories.md            # stories for open review findings (written by pega-blueprint-review)
+        │   └── TestCases/                 # test cases for the pre-sprint stories
         └── Sprint<N>/                     # every sprint folder has this structure
             ├── TestCases/                 # test cases for the sprint's stories
             └── UIFrames/                  # UI frames / wireframes for the sprint
